@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "package": "beerpsi.wsconnector.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "client": [
+    "client.AddressResolverMixin",
+    "client.ClientConnectionAccessor",
+    "client.ClientConnectionMixin",
+    "client.ConnectScreenThreadRunMixin",
+    "client.MultiplayerServerListPingerAccessor",
+    "client.MultiplayerServerListPingerClientQueryPacketListenerMixin",
+    "client.ServerAddressMixin",
+    "client.MaLiLibStringUtilsFixMixin"
+  ],
+  "server": [
+    "server.ServerNetworkIoChannelInitializerMixin"
+  ],
+  "plugin": "beerpsi.wsconnector.WSConnectorMixinPlugin"
+}

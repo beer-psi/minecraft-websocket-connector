@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "wsconnector",
+	"version": "${version}",
+	"name": "WebSocketsConnector",
+	"description": "Connect to Minecraft servers served over a WebSocket proxy (e.g. Cloudflare tunnels)",
+	"authors": [
+		"beerpsi"
+	],
+	"contact": {
+		"homepage": "https://github.com/beer-psi/minecraft-websocket-connector",
+		"sources": "https://github.com/beer-psi/minecraft-websocket-connector"
+	},
+	"license": "MIT",
+	"icon": "assets/wsconnector/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+          "beerpsi.wsconnector.WSConnector"
+		]
+	},
+	"mixins": [
+      "wsconnector.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.17.2",
+		"minecraft": "~1.21.8",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
