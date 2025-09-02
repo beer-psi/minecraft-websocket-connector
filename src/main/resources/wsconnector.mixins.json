@@ -2,7 +2,6 @@
   "required": true,
   "package": "beerpsi.wsconnector.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
   "injectors": {
     "defaultRequire": 1
   },
@@ -14,10 +13,12 @@
     "client.ClientConnectionAccessor",
     "client.ClientConnectionMixin",
     "client.ConnectScreenThreadRunMixin",
+    "client.MaLiLibStringUtilsFixMixin",
     "client.MultiplayerServerListPingerAccessor",
     "client.MultiplayerServerListPingerClientQueryPacketListenerMixin",
     "client.ServerAddressMixin",
-    "client.MaLiLibStringUtilsFixMixin"
+    "client.XaeroMinimapFixMixin",
+    "client.XaeroWorldMapFixMixin"
   ],
   "server": [
     "server.ServerNetworkIoChannelInitializerMixin"

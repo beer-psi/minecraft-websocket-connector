@@ -9,8 +9,8 @@ Simply enter a valid WebSocket URL into the Server Address field (e.g. `wss://ex
 If you add a WebSocket server to your server list, and then uninstall the mod, trying
 to connect to these servers will cause the game to crash.
 
-This mod might also conflict with other mods that rely on the server address for filenames.
-A patch for MaLiLib is included.
+This mod conflicts with other mods that uses the server address for filenames. A patch
+for Xaero's Minimap/World Map and MaLiLib mods are included.
 
 ## Comparison with Modflared
 

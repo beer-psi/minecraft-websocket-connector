@@ -1,16 +1,17 @@
 package beerpsi.wsconnector.mixin.client;
 
+import beerpsi.wsconnector.ServerInfoFixer;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import fi.dy.masa.malilib.util.StringUtils;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ServerInfo;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-import java.net.URI;
-import java.net.URISyntaxException;
-
+@Environment(EnvType.CLIENT)
 @Mixin(StringUtils.class)
 public class MaLiLibStringUtilsFixMixin {
     @WrapOperation(
@@ -21,33 +22,6 @@ public class MaLiLibStringUtilsFixMixin {
         )
     )
     private static ServerInfo getCurrentServerEntry(MinecraftClient instance, Operation<ServerInfo> original) {
-        var serverInfo = original.call(instance);
-
-        if (serverInfo == null) {
-            return null;
-        }
-
-        URI uri;
-
-        try {
-            uri = new URI(serverInfo.address);
-        } catch (URISyntaxException e) {
-            return serverInfo;
-        }
-
-        if (uri.getHost() == null || uri.getScheme() == null) {
-            return serverInfo;
-        }
-
-        var port = uri.getPort();
-        var fakeAddressBuilder = new StringBuilder(uri.getScheme())
-            .append('_')
-            .append(uri.getHost());
-
-        if (port != -1) {
-            fakeAddressBuilder.append(':').append(port);
-        }
-
-        return new ServerInfo(serverInfo.name, fakeAddressBuilder.toString(), serverInfo.getServerType());
+        return ServerInfoFixer.fixServerInfo(original.call(instance));
     }
 }

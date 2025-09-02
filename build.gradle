@@ -12,6 +12,17 @@ base {
 
 repositories {
     maven { url 'https://masa.dy.fi/maven' }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 dependencies {
@@ -27,6 +38,8 @@ dependencies {
 	include "io.netty:netty-codec-http:4.1.118.Final"
 
     modCompileOnly "fi.dy.masa.malilib:malilib-fabric-1.21.1:0.21.0"
+    modCompileOnly "maven.modrinth:xaeros-minimap:25.2.12_Fabric_${project.minecraft_version}"
+    modCompileOnly "maven.modrinth:xaeros-world-map:1.39.13_Fabric_${project.minecraft_version}"
 }
 
 processResources {
